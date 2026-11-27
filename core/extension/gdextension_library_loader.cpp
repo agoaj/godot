@@ -193,7 +193,11 @@ Error GDExtensionLibraryLoader::open_library(const String &p_path) {
 	OS::GDExtensionData data = {
 		true, // also_set_library_path
 		&library_path, // r_resolved_path
+#if 0 //Agoaj - Always duplicate libraries so hot reload can work in play mode.
 		Engine::get_singleton()->is_editor_hint(), // generate_temp_files
+#else
+		true , // generate_temp_files
+#endif
 		&abs_dependencies_paths, // library_dependencies
 	};
 

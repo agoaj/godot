@@ -199,7 +199,11 @@ void EditorResourcePreview::_generate_preview(Ref<ImageTexture> &r_texture, Ref<
 	r_texture = Ref<ImageTexture>();
 	r_small_texture = Ref<ImageTexture>();
 
+#if 0 //Agoaj - Reverse iteration
 	for (int i = 0; i < preview_generators.size(); i++) {
+#else
+	for (int i = preview_generators.size() - 1; i >= 0; --i) {
+#endif
 		if (!preview_generators[i]->handles(type)) {
 			continue;
 		}
