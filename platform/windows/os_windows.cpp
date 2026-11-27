@@ -494,7 +494,19 @@ Error OS_Windows::open_dynamic_library(const String &p_path, void *&p_library_ha
 
 		// If there's a left-over copy (possibly from a crash) then delete it first.
 		if (FileAccess::exists(load_path)) {
+#if 0 //Agoaj - if the editor is in pie we may need another copy
 			DirAccess::remove_absolute(load_path);
+#else
+			Error deleteError = DirAccess::remove_absolute(load_path);
+			if (deleteError != OK) {
+				load_path = path.get_base_dir().path_join("~1_" + path.get_file());
+				if (FileAccess::exists(load_path)) {
+					deleteError = DirAccess::remove_absolute(load_path);
+					if (deleteError != OK)
+						return deleteError;
+				}
+			}
+#endif
 		}
 
 		Error copy_err = DirAccess::copy_absolute(path, load_path);
